@@ -111,6 +111,7 @@ class Report:
         sio = io.StringIO()
         if self.content:
             writer = csv.DictWriter(sio, fieldnames=header)
+            writer.writeheader()
             writer.writerows(self.content)
         else:
             sio.write("- no entries -")
